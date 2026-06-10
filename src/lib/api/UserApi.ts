@@ -1,6 +1,6 @@
 import { myApi } from '.';
 
-export type Role = 'super_admin' | 'admin';
+export type Role = 'admin';
 
 export type RegisterRequest = { full_name: string; email: string; password: string };
 export type RegisterResponse = { id: string; email: string };
@@ -16,7 +16,13 @@ export const register = (data: RegisterRequest) => {
 };
 
 export type LoginRequest = { email: string; password: string };
-export type LoginResponse = { id: string; full_name: string; role: string; token: string };
+export type LoginResponse = {
+  email: string;
+  full_name: string;
+  school_name: string;
+  role: Role;
+  token: string;
+};
 export const login = (data: LoginRequest) => {
   return myApi<LoginResponse>('/users/login', {
     method: 'POST',
@@ -52,7 +58,12 @@ export const updatePassword = (data: UpdatePasswordRequest) => {
   });
 };
 
-export type GetCurrentResponse = { id: string; full_name: string; role: Role };
+export type GetCurrentResponse = {
+  email: string;
+  full_name: string;
+  school_name: string;
+  role: Role;
+};
 export const getCurrent = () => {
   return myApi<GetCurrentResponse>('/users/current', {
     method: 'GET',

@@ -1,4 +1,4 @@
-import { Landmark, LayoutDashboard, UserCog, Users } from 'lucide-react';
+import { Landmark, LayersPlus, LayoutDashboard, School, UserCog, Users } from 'lucide-react';
 import { useState } from 'react';
 import { Outlet } from 'react-router';
 import BottomNav from './components/BottomNav';
@@ -12,6 +12,11 @@ const navList = [
     id: '/dashboard',
     label: 'Dashboard',
     icon: LayoutDashboard,
+  },
+  {
+    id: '/dashboard/grades',
+    label: 'Tingkatan',
+    icon: LayersPlus,
   },
   {
     id: '/dashboard/classrooms',
@@ -28,6 +33,11 @@ const navList = [
     label: 'Profil',
     icon: UserCog,
   },
+  {
+    id: '/dashboard/school/settings',
+    label: 'Sekolah',
+    icon: School,
+  },
 ];
 
 export default function AdminDashboard() {
@@ -43,12 +53,12 @@ export default function AdminDashboard() {
       <Sidebar isSidebarOpen={isSidebarOpen} navList={navList} />
 
       {/* ── Main ── */}
-      <div className="flex-1 flex flex-col overflow-hidden min-w-0">
-        {/* Topbar */}
+      <div className="flex-1 overflow-y-auto overflow-hidden min-w-0 relative scrollbar-hide">
         <Header setDrawerOpen={setDrawerOpen} setSidebarOpen={setSidebarOpen} />
+        {/* Topbar */}
 
         {/* Scrollable page content */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 md:space-y-6 pb-20 lg:pb-6">
+        <main className="flex-1 p-4 md:p-6 space-y-4 md:space-y-6 pb-20 lg:pb-6 max-w-5xl mx-auto">
           <Outlet />
         </main>
       </div>

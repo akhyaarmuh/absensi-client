@@ -13,7 +13,7 @@ interface MobileDrawerProps {
 const MobileDrawer: React.FC<MobileDrawerProps> = ({ isDrawerOpen, navList }) => {
   return (
     <div
-      className={`fixed inset-y-0 left-0 z-40 w-64 lg:hidden flex flex-col transition-transform duration-300 bg-[rgba(11,17,32,0.98)] backdrop-blur-[20px] border-r border-white/[0.07] ${isDrawerOpen ? 'translate-x-0' : '-translate-x-full'}`}
+      className={`z-50 fixed inset-y-0 left-0 w-64 lg:hidden flex flex-col transition-transform duration-300 bg-[rgba(11,17,32,0.98)] backdrop-blur-[20px] border-r border-white/[0.07] ${isDrawerOpen ? 'translate-x-0' : '-translate-x-full'}`}
     >
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 py-5 border-b shrink-0 h-16 border-white/[0.07]">

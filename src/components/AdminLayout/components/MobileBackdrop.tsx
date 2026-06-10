@@ -5,7 +5,7 @@ interface MobileBackdropProps {
 const MobileBackdrop: React.FC<MobileBackdropProps> = ({ setDrawerOpen }) => {
   return (
     <div
-      className="fixed inset-0 z-30 bg-black/60 lg:hidden"
+      className="fixed inset-0 z-50 bg-black/60 lg:hidden"
       onClick={() => setDrawerOpen(false)}
     />
   );

@@ -2,13 +2,14 @@ import { Eye, EyeOff, Mail, User, Lock } from 'lucide-react';
 import type { RegisterRequest } from '../../../../lib/api/UserApi';
 import FormTerms from './FormTerms';
 import FormInput from './FormInput';
+import type { ErrorData422 } from '../../../../lib/api';
 
 interface FormProps {
   handleSubmit: React.SubmitEventHandler<HTMLFormElement>;
   handleChange: React.ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
   isSubmitting: boolean;
   form: RegisterRequest;
-  formError: Record<keyof RegisterRequest, { errors: string[] }>;
+  formError: ErrorData422;
   isShowPassword: boolean;
   setShowPassword: React.Dispatch<React.SetStateAction<boolean>>;
   errorMessage: string;

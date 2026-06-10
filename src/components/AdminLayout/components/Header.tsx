@@ -7,10 +7,11 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ setDrawerOpen, setSidebarOpen }) => {
   return (
-    <header className="flex items-center justify-between px-4 md:px-6 py-3 md:py-4 shrink-0 h-16 border-b border-white/[0.07] bg-white/2">
+    <header className="flex items-center justify-between px-4 md:px-6 py-3 md:py-4 shrink-0 h-16 border-b border-white/[0.07] bg-white/2 sticky top-0 w-full z-40">
+      {/* bg-white/10 backdrop-blur-xl */}
       <div className="flex items-center gap-3">
         <button
-          className="text-slate-400 hover:text-white transition-colors"
+          className="text-slate-400 hover:text-white transition-colors cursor-pointer"
           onClick={() => {
             if (window.innerWidth < 1024) setDrawerOpen(true);
             else setSidebarOpen((v) => !v);
@@ -47,7 +48,7 @@ const Header: React.FC<HeaderProps> = ({ setDrawerOpen, setSidebarOpen }) => {
             className="bg-transparent outline-none text-sm text-white placeholder:text-slate-600 w-full"
           />
         </div>
-        <button className="relative p-2 rounded-xl text-slate-400 hover:text-white transition-colors bg-white/5 border border-white/9">
+        <button className="relative p-2 rounded-xl text-slate-400 hover:text-white transition-colors bg-white/5 border border-white/9 cursor-pointer">
           <Bell
             fill="none"
             viewBox="0 0 24 24"
